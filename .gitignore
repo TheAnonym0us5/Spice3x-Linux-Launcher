@@ -3,3 +3,5 @@ log.txt
 d3d8.ini
 *.bak
 *.prepatch
+*.exe
+*.dll

@@ -93,6 +93,12 @@ SPICE_ARGS=(
   ```
 * **IIDX 17 SIRIUS (`osprey.bin` HDD Data Check):** Stock `JDJ` dumps require intact `osprey.bin` hash manifests inside `data/sd_data/`, `data/graph_data/`, and `data/movie/` (or a `bm2dx.exe` pre-patched with the community *Skip HDD Data Check* patch) to pass the boot-time drive integrity check.
 * **Game resets all keybinds:** Every version of IIDX gets its own dedicated prefix folder and leads to spice2x to not find any configurations, please set them up if you're booting it for the first time.
+* **Automatic Raw HID / SDL Passthrough:** Every Wine prefix automatically configures `WineBus` (`Enable SDL = 1`, `Enable Hidraw = 1`, `Map Controllers = 0`) so Plug & Play IIDX controllers and PS2-to-USB adapters pass straight through to DirectInput/RawInput without being remapped as an XBOX gamepad.
+* **Linux `/dev/hidraw*` Permissions:** If your PS2 adapter or arcade controller does not show up in `./sp3x-linux-launcher.sh -c`, grant user read/write permissions to the raw HID devices and replug your controller back in:
+  ```bash
+  echo 'KERNEL=="hidraw*", SUBSYSTEM=="hidraw", MODE="0666", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/99-iidx-controllers.rules
+  sudo udevadm control --reload-rules && sudo udevadm trigger
+  ```
 
 ## Known Bugs
 * **Game freezes after enabling e-amusement services:** You must reset the entire game for e-amusement services to work.

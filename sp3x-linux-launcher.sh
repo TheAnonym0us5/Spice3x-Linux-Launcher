@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Version 1.1.0
+
 set -eE
 
 DEBUG_MODE=0; CONFIG_MODE=0; PASS_ARGS=()
@@ -140,6 +142,10 @@ if [ ! -f "$WINEPREFIX/.iidx_ready" ]; then
         wine reg add "HKCU\Software\GNU\ffdshow" /v mpeg1 /t REG_DWORD /d 1 /f
         wine reg add "HKCU\Software\GNU\ffdshow" /v mpeg2 /t REG_DWORD /d 1 /f
         wine reg add "HKCU\Software\GNU\ffdshow" /v isBlacklist /t REG_DWORD /d 0 /f
+        wine reg add "HKLM\System\CurrentControlSet\Services\WineBus" /v "Enable SDL" /t REG_DWORD /d 1 /f
+        wine reg add "HKLM\System\CurrentControlSet\Services\WineBus" /v "Map Controllers" /t REG_DWORD /d 0 /f
+        wine reg add "HKLM\System\CurrentControlSet\Services\WineBus" /v "Enable Hidraw" /t REG_DWORD /d 1 /f
+
     fi
     touch "$WINEPREFIX/.iidx_ready"
     echo "Setup for $GAME_ID complete!"
@@ -149,7 +155,7 @@ fi
 
 wine reg add "HKCU\Software\Wine\X11 Driver" /v Decorated /t REG_SZ /d "N" /f >/dev/null 2>&1 || true
 
-CMD=(wine spice.exe -w -windowborder 0 -windowsize "${DESKTOP_W},${DESKTOP_H}" -graphics-force-refresh 60 "${SPICE_ARGS[@]}" "${PASS_ARGS[@]}")
+CMD=(wine spice.exe -w -windowborder 1 -windowsize "${DESKTOP_W},${DESKTOP_H}" -graphics-force-refresh 60 "${SPICE_ARGS[@]}" "${PASS_ARGS[@]}")
 if command -v strangle >/dev/null 2>&1; then
     exec strangle 60 "${CMD[@]}"
 elif command -v mangohud >/dev/null 2>&1; then
