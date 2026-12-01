@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Version 1.1.0
+# Version 1.1.1
 
 set -eE
 
@@ -142,11 +142,10 @@ if [ ! -f "$WINEPREFIX/.iidx_ready" ]; then
         wine reg add "HKCU\Software\GNU\ffdshow" /v mpeg1 /t REG_DWORD /d 1 /f
         wine reg add "HKCU\Software\GNU\ffdshow" /v mpeg2 /t REG_DWORD /d 1 /f
         wine reg add "HKCU\Software\GNU\ffdshow" /v isBlacklist /t REG_DWORD /d 0 /f
-        wine reg add "HKLM\System\CurrentControlSet\Services\WineBus" /v "Enable SDL" /t REG_DWORD /d 1 /f
-        wine reg add "HKLM\System\CurrentControlSet\Services\WineBus" /v "Map Controllers" /t REG_DWORD /d 0 /f
-        wine reg add "HKLM\System\CurrentControlSet\Services\WineBus" /v "Enable Hidraw" /t REG_DWORD /d 1 /f
-
     fi
+    wine reg add "HKLM\System\CurrentControlSet\Services\WineBus" /v "Enable SDL" /t REG_DWORD /d 1 /f
+    wine reg add "HKLM\System\CurrentControlSet\Services\WineBus" /v "Map Controllers" /t REG_DWORD /d 0 /f
+    wine reg add "HKLM\System\CurrentControlSet\Services\WineBus" /v "Enable Hidraw" /t REG_DWORD /d 1 /f
     touch "$WINEPREFIX/.iidx_ready"
     echo "Setup for $GAME_ID complete!"
 fi
